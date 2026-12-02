@@ -623,5 +623,15 @@
     "title": "Cómo diseñar cambios masivos en software sin perder el control | Nicho Agencia Digital",
     "description": "Planifica ediciones masivas con selección explícita, vista previa, permisos, resultados por registro y recuperación que respete los cambios posteriores.",
     "kind": "Article"
+  },
+  "recursos/automatizacion-mensual-meses-cortos-dia-31.html": {
+    "title": "Cómo programar una automatización mensual cuando no hay día 31 | Nicho Agencia Digital",
+    "description": "Define qué hacer en meses cortos y festivos. Conserva el día de referencia y prueba el calendario antes de activar un reporte o un cierre mensual.",
+    "kind": "Article"
+  },
+  "recursos/confirmar-solicitud-web-falla-correo.html": {
+    "title": "Cómo confirmar una solicitud web aunque falle el correo | Nicho Agencia Digital",
+    "description": "Separa el registro de una solicitud y el aviso por correo. Confirma con una referencia verificable y evita que un reintento duplique el contacto.",
+    "kind": "Article"
   }
 }

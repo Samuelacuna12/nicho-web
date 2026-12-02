@@ -1,5 +1,91 @@
 [
   {
+    "datePublished": "2026-12-02",
+    "dateLabel": "2 de diciembre de 2026",
+    "sourceDateLabel": "2 de diciembre de 2026",
+    "featureOnService": true,
+    "slug": "automatizacion-mensual-meses-cortos-dia-31",
+    "title": "Cómo programar una automatización mensual cuando no hay día 31",
+    "description": "Define qué hacer en meses cortos y festivos. Conserva el día de referencia y prueba el calendario antes de activar un reporte o un cierre mensual.",
+    "category": "Automatización y calendarios",
+    "service": "automatizaciones.html",
+    "intro": "Si programas un informe para el día 31, febrero no es un error del sistema: es un caso que tu regla debe resolver. El problema aparece cuando nadie sabe si el trabajo debía saltarse, adelantarse o pasar al siguiente día hábil.",
+    "cta": "Trae un proceso mensual y su calendario actual. Podemos revisar qué pasa en meses cortos, cierres y reanudaciones antes de conectarlo a la operación.",
+    "sources": [
+      {
+        "title": "RFC 5545: reglas de recurrencia en iCalendar",
+        "url": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Escribe primero qué significa «mensual»",
+        "html": "<p>Separa el periodo del que hablas, la fecha de corte de sus datos y la hora de ejecución. Un informe de febrero puede tener corte el último día del mes y enviarse el primer hábil de marzo. Guárdalos por separado. En la regla anota también el día de referencia, la zona horaria y quién confirma el calendario de festivos.</p><p>Decide qué debe pasar cuando el día no existe: saltar ese mes, usar el último día natural o ajustar después a un hábil. En iCalendar, el RFC 5545 descarta las ocurrencias inválidas; eso no implica que tu plataforma aplique automáticamente el último día del mes. Comprueba qué entiende tu programador y cómo representa los desplazamientos.</p>"
+      },
+      {
+        "heading": "2. Conserva el día original aunque muevas una ejecución",
+        "html": "<p>Calcula cada fecha desde el mes objetivo y el día de referencia, no sumando un mes a la última fecha ejecutada. De lo contrario, pasar de enero 31 a febrero 28 puede arrastrar marzo al día 28 sin que nadie lo haya pedido.</p><p>Si el día debe ser hábil, aplica ese ajuste después de resolver el mes corto. Decide si se puede cruzar al mes siguiente. Si la regla exige salir en el periodo, ajusta al hábil anterior o envía el caso a revisión según lo acordado. Un cambio manual para un mes no modifica la política de los demás.</p>"
+      },
+      {
+        "heading": "3. Ejemplo ficticio: informe comercial del día 31",
+        "html": "<p>Un equipo fija el envío a las 9:00 de Bogotá, día 31 o último día natural si el mes es más corto. La vista previa muestra 31 de enero, 28 de febrero en un año no bisiesto y 31 de marzo. Para febrero bisiesto muestra el 29. En todos los casos conserva el identificador del periodo y el día de referencia 31.</p><p>Si además decide que no se envíe un festivo, habilita un segundo ajuste visible en el calendario. El informe conserva su periodo original aunque se entregue otro día. Si la fuente de ventas no cerró, aplica una política aparte para <a href=\"automatizar-reportes-datos-desactualizados-incompletos.html\">no presentar datos viejos como actuales</a>.</p>"
+      },
+      {
+        "heading": "4. Resuelve una ejecución atrasada sin repetir envíos",
+        "html": "<p>Registra por periodo qué fecha calculaste, qué pasó y qué destino recibió el informe. Si el sistema vuelve después de un corte, distingue «no ejecutado» de «ejecutado sin confirmación». Antes de reenviar, consulta el registro disponible y deja visibles los casos inciertos.</p><p>Acuerda qué atraso aún sirve: por ejemplo, recuperar un informe interno ese mismo día, pero dejar para revisión un envío externo después del cierre. Una corrección de cifras puede requerir una nueva versión del informe, no reutilizar la misma entrega ni alterar el historial.</p>"
+      },
+      {
+        "heading": "5. Prueba el calendario antes de activarlo",
+        "html": "<ul><li>Compara enero, febrero en años bisiestos y no bisiestos, abril y el salto de diciembre a enero.</li><li>Simula un festivo seguido de fin de semana y un reinicio a mitad de la ejecución.</li><li>Comprueba que el próximo periodo vuelve a su día de referencia y que corregir uno no duplica un envío.</li></ul><p>Pide al responsable que apruebe una vista previa de tres periodos con sus fechas y excepciones. Una regla es operable cuando otra persona puede explicar qué hará antes de que llegue el día.</p>"
+      }
+    ]
+  },
+  {
+    "datePublished": "2026-12-02",
+    "dateLabel": "2 de diciembre de 2026",
+    "sourceDateLabel": "2 de diciembre de 2026",
+    "featureOnService": true,
+    "slug": "confirmar-solicitud-web-falla-correo",
+    "title": "Cómo confirmar una solicitud web aunque falle el correo",
+    "description": "Separa el registro de una solicitud y el aviso por correo. Confirma con una referencia verificable y evita que un reintento duplique el contacto.",
+    "category": "Web y atención de solicitudes",
+    "service": "desarrollo-web.html",
+    "intro": "Un correo puede fallar cuando el formulario ya guardó la solicitud. Si la pantalla dice que todo falló, el cliente suele volver a enviarla. Si dice «recibido» antes de que se guarde, el equipo puede perderla sin enterarse. El diseño se resuelve separando esos dos pasos.",
+    "cta": "Revisemos un formulario y el punto donde se guarda el contacto. Así podemos definir qué debe confirmar la pantalla y qué aviso necesita el equipo.",
+    "sources": [
+      {
+        "title": "W3C WAI: notificaciones en formularios",
+        "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+      },
+      {
+        "title": "RFC 9110: respuesta HTTP 202 Accepted",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.3.3"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Separa recibir, guardar y avisar",
+        "html": "<p>El navegador envía datos, el servidor valida y guarda, y otro paso avisa al equipo. Una respuesta pendiente no equivale a un registro confirmado. El código HTTP 202 indica que la solicitud se aceptó para procesamiento; no certifica que ya se haya procesado. Define qué evidencia propia del sistema permite decir «solicitud recibida».</p><p>Si el botón solo abre WhatsApp con un texto preparado, no digas que la empresa recibió el contacto. Indica que falta enviar el mensaje en WhatsApp. Es un flujo distinto de un formulario que sí crea un caso en una bandeja interna.</p>"
+      },
+      {
+        "heading": "2. Confirma solo el estado que puedas sostener",
+        "html": "<ul><li>Registro confirmado: muestra una referencia y el siguiente paso. No prometas que el correo llegó.</li><li>Campos inválidos: describe qué corregir y conserva los datos que el usuario ya diligenció cuando sea seguro hacerlo.</li><li>Registro no creado: permite volver a intentar sin perder la información.</li><li>Resultado incierto tras un corte de conexión: no supongas éxito ni fracaso; permite recuperar el estado del mismo intento.</li></ul><p>Presenta el mensaje con texto visible y accesible, no solo con un cambio de color. La referencia no debe permitir consultar información privada por adivinación ni exponer datos en la URL.</p>"
+      },
+      {
+        "heading": "3. Ejemplo ficticio: la cotización NC-1042",
+        "html": "<p>El sitio registra la solicitud ficticia NC-1042 y devuelve la referencia. El correo de aviso falla, pero el equipo encuentra el caso en su bandeja y puede reintentar únicamente ese aviso. El cliente no vuelve a llenar el formulario.</p><p>Si la conexión del cliente se corta justo después de guardar, un segundo intento con el mismo identificador puede recuperar NC-1042. Un mensaje posterior con datos deliberadamente distintos requiere un camino claro para editar el caso o iniciar otro; no lo mezcles silenciosamente con la solicitud anterior.</p>"
+      },
+      {
+        "heading": "4. Diseña la revisión operativa",
+        "html": "<p>Muestra al equipo el estado de la solicitud y, por separado, el estado de la notificación. Agrupa avisos de correo fallidos para que alguien los revise sin abrir un caso nuevo. Decide quién toma las solicitudes cuando el medio de aviso principal no funciona. Conserva únicamente los datos necesarios para atenderlas.</p><p>En el reporte, cuenta los registros únicos como solicitudes y conserva los clics y avisos como señales distintas. Si usas analítica, consulta también <a href=\"ga4-formularios-leads-confirmados-sin-pii.html\">cómo separar clics y leads en formularios</a>.</p>"
+      },
+      {
+        "heading": "5. Prueba fallos que sí verá el cliente",
+        "html": "<ul><li>Haz doble clic y comprueba que solo se crea una solicitud.</li><li>Simula una desconexión antes y otra después del registro y comprueba la recuperación.</li><li>Fuerza un fallo de correo ficticio y verifica que el caso permanece recuperable.</li><li>Prueba con teclado y lector de pantalla que se entiende qué ocurrió y qué hacer después.</li></ul><p>Antes de publicar, verifica el mensaje de éxito contra el estado realmente guardado. La prueba termina cuando una persona puede encontrar y atender el caso, no cuando aparece una pantalla verde.</p>"
+      }
+    ]
+  },
+  {
     "datePublished": "2026-11-17",
     "dateLabel": "17 de noviembre de 2026",
     "sourceDateLabel": "17 de noviembre de 2026",
